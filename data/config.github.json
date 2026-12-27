@@ -177,13 +177,13 @@
     "url_env": "HORIZON_WEBHOOK_URL",
     "delivery": "summary_and_items",
     "overview_position": "last",
-    "platform": "dingtalk",
+    "platform": "custom",
     "layout": "markdown",
     "fallback_layout": "markdown",
     "languages": [
       "zh"
     ],
-    "request_body": {"msgtype": "markdown", "markdown": {"title": "#{message_title}", "text": "#{message_title}\n\n#{summary}"}},
+    "request_body": {"title": "#{message_title}", "content": "#{summary}", "template": "markdown"},
     "headers": ""
   }
 }
