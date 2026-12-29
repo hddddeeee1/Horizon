@@ -6,357 +6,269 @@ lang: en
 ---
 
 {% raw %}
-> From 46 items, 14 important content pieces were selected
+> From 46 items, 12 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [Reported Ansible Galaxy breach prompts collection integrity checks](#item-tech-news-1) ⭐️ 8.0/10
-2. [Linux man-pages reportedly unmaintained due to lack of funding](#item-tech-news-2) ⭐️ 8.0/10
-3. [OpenSSH 10.7 fixes security bugs, drops compression, begins classical-crypto response](#item-tech-news-3) ⭐️ 8.0/10
-4. [40C3 Talk Examines Starlink Terminal Exploit and SpaceX's Rapid Patch](#item-tech-news-4) ⭐️ 8.0/10
-5. [China's first AI law draft submitted for initial NPC review](#item-tech-news-5) ⭐️ 8.0/10
-6. [Cacti flaw allows unauthenticated admin creation under nginx](#item-tech-news-6) ⭐️ 8.0/10
-7. [Script detects whether Claude Desktop's Umber Finch check ran locally](#item-tech-news-7) ⭐️ 7.0/10
-8. [DeepSeek Engineer’s Personal Essay Draws Hacker News Discussion](#item-tech-news-8) ⭐️ 7.0/10
-9. [Unitree open-sources Dex5-S pen-spinning and vision teleoperation skills](#item-tech-news-9) ⭐️ 7.0/10
-10. [Google engineers prototype Rust rewrite of Chrome's top UI](#item-tech-news-10) ⭐️ 7.0/10
-11. [OpenAI says Codex Cloud can build and preview iOS apps on iPhone without Xcode](#item-tech-news-11) ⭐️ 7.0/10
+1. [Reported Breach of Ansible Galaxy Prompts Integrity Checks](#item-tech-news-1) ⭐️ 8.0/10
+2. [Hacking the Starlink User Terminal: Same-Day Fix and Hardening](#item-tech-news-2) ⭐️ 8.0/10
+3. [OpenSSH 10.7 fixes, drops compression, starts post-quantum response](#item-tech-news-3) ⭐️ 8.0/10
+4. [Critical Cacti flaw allows unauthenticated admin creation on some nginx setups](#item-tech-news-4) ⭐️ 8.0/10
+5. [Agent-Reach: Python CLI for AI Agents to Search and Read Web Platforms](#item-tech-news-5) ⭐️ 7.0/10
+6. [Tool checks whether Claude Desktop's hidden device check ran](#item-tech-news-6) ⭐️ 7.0/10
+7. [Linux man-pages project no longer maintained due to funding shortage](#item-tech-news-7) ⭐️ 7.0/10
+8. [China warns of Windows trojan targeting AI dev environments](#item-tech-news-8) ⭐️ 7.0/10
+9. [China's First AI Law Draft Submitted for Initial NPC Review](#item-tech-news-9) ⭐️ 7.0/10
 
 **Technology Blog**
-1. [MAGI-2 on vLLM-Omni: Serving a 482B MoE Diffusion Model](#item-tech-blog-1) ⭐️ 8.0/10
-2. [vime v0.4.0: Faster, More Reliable Distributed RL Training](#item-tech-blog-2) ⭐️ 7.0/10
+1. [MAGI-2 Day-0 Support in vLLM-Omni](#item-tech-blog-1) ⭐️ 8.0/10
+2. [vime v0.4.0: Faster, Reliable RL Training Across Hardware](#item-tech-blog-2) ⭐️ 7.0/10
 
 **Financial News**
-1. [2026 Markets: Record S&amp;P 500 Rally, Fed Hikes and an Oil Shock](#item-finance-news-1) ⭐️ 7.0/10
+1. [CNBC's six-chart review of 2026 markets](#item-finance-news-1) ⭐️ 7.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [Reported Ansible Galaxy breach prompts collection integrity checks](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
+### [Reported Breach of Ansible Galaxy Prompts Integrity Checks](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
 
-A reported breach of Ansible's official Galaxy registry has prompted guidance that organizations downloading collections since December 7—directly or through mirrors or caches—verify their integrity. The report dates the attack to December 7 and treats the registry compromise as a supply-chain risk for downstream users. The available account does not specify the vulnerability or which collections were affected.
+A reported compromise of Ansible's official Galaxy registry has raised software supply-chain concerns for anyone who pulls collections from it. A commenter quoting the report states that organizations which downloaded collections from Ansible Galaxy since December 7, when the attack reportedly took place — directly or through a mirror or cache — should verify their integrity. The supplied item contains no primary technical details on how the registry was breached, what was modified, or which collections were affected, so the scope of the exposure remains unestablished in this material. The practical advice circulating is to treat collections fetched during that window as untrusted until verified.
 
 hackernews · geerlingguy · Dec 28, 17:00 · [Discussion](https://news.ycombinator.com/item?id=51090466)
 
-**「Background」** Ansible Galaxy is the official registry where Ansible users obtain collections and roles. The service went offline after the reported intrusion: Lava dates the attack to December 7, 2026 and says it was discovered on December 26, while Red Hat acknowledged the report and the Ansible Community team said the site would stay offline. Reports cited no return date for the service.
+**「Background」** Security firm Lava reports that it discovered on December 26, 2026 that an attacker had exploited a zero-day vulnerability to compromise Ansible Galaxy's production infrastructure, with the intrusion dating to December 7. Lava says it reported the compromise to Red Hat the same day and that Galaxy has been offline since, and coverage notes the risk of malicious updates being distributed through trusted collections. The registry is the default source from which Ansible users install community collections and roles, which is why the reported compromise matters beyond the registry itself.
 
-**「Impact」** Teams that installed or mirrored Galaxy content after December 7 should verify those collections and prepare to work without the registry while it is offline, as guidance summarized by Stephane Robert advises. Lava warns that the compromise could have delivered malicious updates to trusted collections, and StepSecurity reports that recovered attacker uploads targeted Galaxy credentials and users' GitHub OAuth tokens.
+**「What Users Should Do」** Teams that fetch collections from Galaxy during automated builds or deployments need to inventory what was installed, including versions and source paths, and check it against expected integrity data rather than assuming registry-served content is clean. Because the reported attack window extends back to December 7, verifying only the most recent installs is not sufficient.
 
-**「Community Discussion」** One commenter shares a cross-posted Ansible forum guide for checking installed collections and roles, including versions, paths, sources, and dates. Another argues that package-manager repositories are currently the highest-risk targets.
+**「Community Discussion」** Commenters focused on practical response: one cross-posted commands for listing installed collections and roles with versions, paths, source, and install date, and another argued that package manager repositories are currently the highest-risk attack surface. A separate commenter speculated that AI tooling lets attackers circumvent protections designed before it existed, an opinion offered as analogy rather than evidence about this incident.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://arabhardware.net/en/news/ansible-galaxy-security-incident">Ansible Galaxy down after security incident | ArabHardware</a></li>
-<li><a href="https://freenode.net/article/ansible-galaxy-offline-after-claimed-zero-day-registry-compromise">Ansible Galaxy offline after claimed zero-day registry compromise</a></li>
-<li><a href="https://hol.org/blog/ansible-galaxy-compromise">Ansible Galaxy compromise on 7 December 2026, collections to ...</a></li>
+<li><a href="https://thenextweb.com/news/ansible-galaxy-breach-lava-security-red-hat-offline">Ansible Galaxy was breached weeks ago, security firm Lava says</a></li>
 <li><a href="https://lava.security/blog/ansible-galaxy-compromise">Lava Uncovers Breach of Ansible’s Official Registry | LAVA</a></li>
-<li><a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure">Ansible Galaxy Compromise: What We Verified Across 1,026 ...</a></li>
 <li><a href="https://www.stephane-robert.info/en/post/ansible-galaxy-compromised/">Ansible Galaxy breach: what we know and how to check your ...</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#supply-chain security`, `#Ansible Galaxy`, `#open-source security`, `#package registries`, `#DevOps`
+**Tags**: `#software supply chain`, `#Ansible Galaxy`, `#open source security`, `#package registries`, `#incident response`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Linux man-pages reportedly unmaintained due to lack of funding](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) ⭐️ 8.0/10
+### [Hacking the Starlink User Terminal: Same-Day Fix and Hardening](https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/) ⭐️ 8.0/10
 
-The Linux man-pages project is reportedly no longer maintained, with a mailing-list report attributing the stoppage to a lack of funding. The change affects Linux users and developers who rely on the project's manual pages; the supplied report gives no details of a replacement maintainer or alternative funding.
+A 39C3 conference talk, “A SpaceX Odyssey: Hacking the Starlink User Terminal,” details security research on the Starlink user terminal and SpaceX’s unusually rapid response and hardening work. Commenters who watched the recording report that SpaceX fixed a TFTP daemon on the same calendar day, paid a $100,000 bounty, and flew two students to Redmond to help harden the rest of the stack with PAC, MDWE, and seccomp. Those response details come from community comments rather than the supplied event description, which does not identify the vulnerability or affected firmware versions.
 
-hackernews · LawnGnome · Dec 28, 20:16 · [Discussion](https://news.ycombinator.com/item?id=51093501)
+hackernews · ersinesen · Dec 28, 13:07 · [Discussion](https://news.ycombinator.com/item?id=51086990)
 
-**「Background」** Michael Kerrisk took over as maintainer of the Linux man-pages project in 2004, succeeding Andries Brouwer. The man7.org site publishes HTML renderings of the Linux man-pages along with pages from other free-software projects.
+**「Background」** The Starlink user terminal, commonly called the Dish, is the entry point into the satellite constellation, and SpaceX protects it with layers including Secure Boot and signed firmware to prevent unauthorized software from loading \[tool-2-2\]. An external report on the talk describes the issue as remote code execution over a local network and says SpaceX has implemented fixes \[tool-2-3\].
 
-**「Impact」** According to the project's man-pages\(7\) page, it documents the user-space API provided by the Linux kernel and the GNU C library. If maintenance has stopped, developers relying on those pages face documentation falling behind kernel and glibc changes unless funding or a new maintainer is found.
-
-**「Community discussion」** Commenters questioned whether AI can replace documentation engineers: wqtz reported that documentation roles were among the hardest hit by layoffs, while NordSteve said a Claude-assisted documentation effort produced mixed-quality, poorly organized output that required substantial human guidance. SEJeff also noted that Michael Kerrisk maintained the project from 2004 to 2021 and lamented both his handover and the later handover by his successor.
+**「Community Discussion」** Commenters praised SpaceX’s response as unusually fast compared with typical IoT and router vendors, with one noting that the TFTP daemon fix landed on the same calendar day. One commenter also asked why the researchers reported the issue to SpaceX rather than to Ukrainians; the supplied comments do not resolve that question.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Michael_Kerrisk">Michael Kerrisk - Wikipedia</a></li>
-<li><a href="https://man7.org/linux/man-pages/">Linux man pages online</a></li>
-<li><a href="https://man7.org/linux/man-pages/man7/man-pages.7.html">man - pages (7) - Linux manual page</a></li>
+<li><a href="https://media.ccc.de/v/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal">A SpaceX Odyssey : Hacking the Starlink User Terminal</a></li>
+<li><a href="https://techora.ru/news/starlink-udalennoe-vypolnenie-koda-cherez-lokalnuyu-2026-11-07">Starlink : удаленное выполнение кода через локальную сеть...</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#linux`, `#open-source`, `#documentation`, `#software-maintenance`, `#funding`
+**Tags**: `#security research`, `#Starlink`, `#embedded systems`, `#vulnerability disclosure`, `#hardware hacking`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [OpenSSH 10.7 fixes security bugs, drops compression, begins classical-crypto response](https://www.openssh.org/releasenotes.html) ⭐️ 8.0/10
+### [OpenSSH 10.7 fixes, drops compression, starts post-quantum response](https://www.openssh.org/releasenotes.html) ⭐️ 8.0/10
 
-OpenSSH 10.7 contains an unusually large batch of bug fixes, some with security impact, and drops compression at the SSH layer, according to release notes quoted in the discussion. The project says more changes were committed in the roughly 2.5 months between OpenSSH 10.6 and 10.7 than in all of 2025. It also calls the release its initial response to growing uncertainty about classical finite-field cryptography and 256-bit elliptic-curve cryptography, though the quoted note does not detail that response.
+OpenSSH 10.7 arrives with what the project calls an unprecedented number of bug fixes, including some with security impact: more changes were committed in the 2.5 months since 10.6 than in all of 2025, according to release notes quoted in the discussion. The release also removes compression at the transport layer and represents the project's initial response to growing uncertainty about classical finite-field and 256-bit elliptic-curve cryptography. The supplied release excerpt does not identify specific CVEs or detail the cryptographic changes.
 
 hackernews · hellcow · Dec 28, 13:41 · [Discussion](https://news.ycombinator.com/item?id=51087429)
 
-**「Background」** OpenSSH is a complete SSH protocol 2.0 implementation, and the project says it has recently received a large number of security bug reports, many of them findings from AI models or made with AI assistance. External coverage of 10.7 describes ECDSA P-384 becoming the default key type and an added post-quantum signature option.
+**「Background」** OpenSSH is a complete SSH protocol 2.0 implementation with sftp client and server support, and the project says it has recently received a large number of security bug reports, many of them findings from AI models or made with AI assistance.
 
-**「Impact」** Administrators should prioritize upgrading and audit any SSH configurations that depend on compression, which this release removes at the SSH layer, alongside fixes the project describes as security-impacting. The release follows 10.6p2, which shipped a critical workaround for a password-authentication bypass affecting musl-based systems.
+**「Impact」** Operators checking the portable 10.7 build should note that it identifies itself as \`10.7p2\` rather than the usual \`10.7p1\` because of an oversight; the project released identical tarballs under both names and says the \`V\_10\_7\_P1\` and \`V\_10\_7\_P2\` git tags point to the same commit.
 
-**「Community discussion」** Commenters welcomed dropping compression as a separation-of-concerns and cryptographic improvement, while others pointed to Ubuntu post-quantum preview packages and an openssh-pq package, asked whether a return to ECDSA reintroduces nonce-reuse risks, and requested a minimal modern OpenSSH subset for small stacks.
+**「Community discussion」** Commenters welcomed leaving compression behind at this layer as a separation-of-concerns improvement with cryptographic benefits. Others raised practical questions about whether moving back to ECDSA reintroduces nonce-reuse risk despite Linux's boot-time random-number fixes, what operational safeguards such as \`virtio-rng\` are still warranted, and whether a minimal modern OpenSSH subset exists for smaller deployments.
 
 <details><summary>References</summary>
 <ul>
 <li><a href="https://www.openssh.org/releasenotes.html">OpenSSH: Release Notes</a></li>
-<li><a href="https://vinish.dev/openssh-10-7-released-post-quantum-p384">OpenSSH 10.7 Released With P-384 Default Keys and Many ...</a></li>
-<li><a href="https://atlasum.net/blog/openssh-10-6p2-musl-password-bypass">OpenSSH &#x27;s November 2026 Password Authentication Bypass on musl...</a></li>
+<li><a href="https://www.openssh.org/txt/release-10.7">openssh .org/txt/release- 10 . 7</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#OpenSSH`, `#security`, `#cryptography`, `#open source`, `#systems`
+**Tags**: `#OpenSSH`, `#security`, `#post-quantum cryptography`, `#open source`, `#release notes`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [40C3 Talk Examines Starlink Terminal Exploit and SpaceX's Rapid Patch](https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/) ⭐️ 8.0/10
+### [Critical Cacti flaw allows unauthenticated admin creation on some nginx setups](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html) ⭐️ 8.0/10
 
-A 40C3 conference session titled “A SpaceX Odyssey: Hacking the Starlink User Terminal” documents security research into the Starlink user terminal and SpaceX’s rapid patch and hardening response. The talk is presented as embedded-security, vulnerability-disclosure, and hardware-hacking research.
-
-hackernews · ersinesen · Dec 28, 13:07 · [Discussion](https://news.ycombinator.com/item?id=51086990)
-
-**「Background」** Reporting on the session identifies the presenters as TU Wien researchers Georg Felber and Johannes Berndorfer at 40C3 in Hamburg. Heise described their work as the first complete remote exploit of the Starlink user terminal, while TU Wien said SpaceX paid a bounty and invited the researchers to Redmond.
-
-**「Community Discussion」** Commenters reported that SpaceX patched the vulnerable TFTP daemon on the same calendar day, paid a $100,000 bounty, and flew the two students to Redmond to help harden the stack with PAC, MDWE, and seccomp, with one calling the response far better than typical IoT vendors. Another commenter questioned why the researchers reported the issue to SpaceX rather than the Ukrainians.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://www.heise.de/en/news/40C3-Researchers-demonstrate-root-access-to-Starlink-user-terminal-11572731.html">40C3: Researchers demonstrate root access to Starlink user ...</a></li>
-<li><a href="https://informatics.tuwien.ac.at/news/3301">Starlink hacked: TU Wien Students take control of the ...</a></li>
-<li><a href="https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495">Starlink praised for quick patch of RCE vuln in Dishy terminal</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#Starlink security`, `#embedded security`, `#vulnerability disclosure`, `#hardware hacking`, `#SpaceX`
-
----
-
-<a id="item-tech-news-5"></a>
-### [China's first AI law draft submitted for initial NPC review](https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html) ⭐️ 8.0/10
-
-China's first national artificial intelligence law, the draft AI Law of the People's Republic of China \(中华人民共和国人工智能法（草案）\), was submitted on December 28 for a first review by the 26th session of the 14th NPC Standing Committee. The draft runs to six chapters and 81 articles covering AI development, governance, and international cooperation, and explicitly reserves institutional space for AI applications in individual industries. It calls for a national AI coordination mechanism, a safety-risk prevention and control system spanning the full lifecycle, tiered and classified governance, and a dynamically adapting regulatory system, and it sets out legal liability for actors that fail safety obligations and thereby cause safety risks or serious consequences. The text is a draft only and has not been enacted.
-
-telegram · zaihuapd · Dec 28, 08:18
-
-**「Context」** A bill becomes Chinese law only after the NPC Standing Committee reviews it, typically across multiple readings, and votes it through, so this initial deliberation is the opening stage of the legislative process rather than a final regime. Reporting by China Daily on the same session confirms the draft's framing of AI development and governance as a matter of balancing development and security \(统筹发展和安全\) under a national coordination mechanism, and describes the proposed innovation system as one meant to be efficiently coordinated.
-
-**「Who is affected」** Developers and deployers of AI systems in China would, if the draft is enacted, be subject to lifecycle risk controls, classification-based governance, and liability for failing safety obligations, which makes the chapter-level text worth tracking now for compliance planning. Because the provisions are still under first review and the draft deliberately leaves room for industry-specific application rules, companies cannot yet read specific obligations off it, and those already governed by sectoral AI measures should expect the new framework to sit alongside rather than immediately replace existing rules.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://cn.chinadaily.com.cn/a/202612/28/WS6b31f9c5e4b0e14252fd38fc.html">人 工 智 能 法 草 案 提请 全 国 人 大 常 委 会 会 议初次审议 - 中 国 日报网</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#AI regulation`, `#China AI law`, `#AI governance`, `#technology policy`, `#risk management`
-
----
-
-<a id="item-tech-news-6"></a>
-### [Cacti flaw allows unauthenticated admin creation under nginx](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html) ⭐️ 8.0/10
-
-Cacti versions 1.2.0 through 1.2.31 contain a severe, 9.8-rated flaw that lets an unauthenticated attacker create a permanent administrator account when nginx passes requests to PHP-FPM without first checking whether the requested file exists. The issue is tracked as GHSA-qpc4-4j9q-wc9g, with no CVE identifier assigned and no fixed version available; proof-of-concept code is public. Researchers reproduced the attack in a lab and identified three configurations that block it, and no confirmed exploitation has been reported.
+Cacti versions 1.2.0 through 1.2.31 are affected by a critical, 9.8-rated authentication bypass that lets an unauthenticated attacker create a permanent administrator account when nginx passes requests to PHP-FPM without first checking that the requested file exists. The issue is tracked as GHSA-qpc4-4j9q-wc9g, with no CVE assigned, no patched release, and public proof-of-concept code available; researchers reproduced it in a lab but report no confirmed attacks. Recommended mitigations include restricting access to Cacti, adding a file-existence check to the PHP location, or setting cgi.fix\_pathinfo=0, followed by auditing accounts and SNMP strings.
 
 telegram · zaihuapd · Dec 28, 13:57
 
-**「Background」** Cacti is a PHP-based network monitoring application commonly deployed behind nginx and PHP-FPM. This bypass depends on a specific server configuration in which nginx forwards requests to PHP-FPM without first checking that the requested file exists.
+**「Background」** Cacti's web interface runs on PHP and is commonly deployed behind nginx and PHP-FPM. The bypass depends on a deployment pattern in which nginx hands requests to PHP-FPM without first checking that the requested file exists, allowing PHP-FPM to process a path that should not be reachable as a normal script.
 
-**「Impact」** Because no patched release is available, administrators should restrict access to Cacti, add a file-existence check to the nginx PHP location, or set cgi.fix\_pathinfo=0, and should audit existing accounts and SNMP strings for unauthorized changes.
+**「Impact」** Administrators running Cacti behind an affected nginx/PHP-FPM configuration should restrict access and apply the file-existence check or cgi.fix\_pathinfo=0 mitigation, because a successful bypass gives an attacker persistent administrator access with no login required. The advisory also recommends auditing existing accounts and SNMP strings.
 
 <details><summary>References</summary>
 <ul>
 <li><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without...</a></li>
-<li><a href="https://1275.ru/vulnerability/oshibka-cacti-za-nginx-dayot-sozdat-administratora-bez-vhoda_66702">Ошибка Cacti за nginx даёт создать администратора без входа</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#Cacti`, `#security vulnerability`, `#nginx`, `#PHP-FPM`, `#network monitoring`
+**Tags**: `#security vulnerability`, `#Cacti`, `#nginx`, `#PHP-FPM`, `#open source`
+
+---
+
+<a id="item-tech-news-5"></a>
+### [Agent-Reach: Python CLI for AI Agents to Search and Read Web Platforms](https://github.com/Panniantong/Agent-Reach) ⭐️ 7.0/10
+
+Panniantong/Agent-Reach is a Python CLI that, according to its repository description, lets AI agents read and search Twitter, Reddit, YouTube, GitHub, Bilibili, and XiaoHongShu through one tool with "zero API fees." It appeared on GitHub's daily trending list on December 29, 2026, with 128,894 total stars and 2,232 stars added that day. The supplied metadata contains no implementation details, supported platform versions, or independent verification of the no-fee access claim.
+
+github · Panniantong · Dec 29, 03:48
+
+**「Background」** AI agents that gather information from social and video platforms typically need per-platform integration, and official APIs often require paid tiers or credentials. Agent-Reach is presented as a single command-line layer over several such platforms, but the listing does not explain how it accesses them or whether the approach complies with each platform's terms.
+
+**「Impact」** Developers considering the tool for agent data collection should verify its platform access method before depending on it, since the strong star signal does not establish that the claimed fee-free access is reliable, permitted, or maintained.
+
+**Tags**: `#AI agents`, `#CLI tools`, `#social media search`, `#open source`, `#Python`
+
+---
+
+<a id="item-tech-news-6"></a>
+### [Tool checks whether Claude Desktop's hidden device check ran](https://github.com/LayoutXML/Umber-Finch-check) ⭐️ 7.0/10
+
+A GitHub project, Umber-Finch-check, lets users check whether a hidden device check ran on their machine within Claude Desktop, Anthropic's desktop app. The supplied item carries no technical documentation, so what the check collects, when it fires, and how the tool detects it are not established. Commenters dispute whether the behavior is unlawful or simply ordinary call-home telemetry, and assertions about an encrypted executable remain unverified.
+
+hackernews · prototo3 · Dec 28, 20:36 · [Discussion](https://news.ycombinator.com/item?id=51093851)
+
+**「Context」** Desktop applications routinely send usage information back to vendor servers, so the question raised here is less whether Claude Desktop contacts Anthropic than whether this particular check was disclosed and can be inspected by users. Because the source provides no description of the binary or its network activity, the existence of a concealed executable rests only on comment claims.
+
+**「Practical consequence」** Anthropic's Claude Desktop telemetry documentation describes a \`disableNonessentialTelemetry\` setting; the document states that when it is set to true, no product analytics leave the device, giving users a documented control if they want to limit collection rather than only detect it.
+
+**「Discussion」** Commenters split between a claim that undisclosed collection would be illegal under the privacy policy and a counterargument that comparable call-home behavior is standard across apps and operating systems. One practical objection was that verification should be presented as documented steps and affected paths on the machine rather than as a script to download and review, since few users have time for code review; another criticized Anthropic's paternalistic posture toward users.
+
+<details><summary>References</summary>
+<ul>
+<li><a href="https://claude.com/docs/third-party/claude-desktop/telemetry">Telemetry and connections to Anthropic - Claude.ai Documentation</a></li>
+
+</ul>
+</details>
+
+**Tags**: `#privacy`, `#security`, `#telemetry`, `#AI desktop apps`, `#open source tooling`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [Script detects whether Claude Desktop's Umber Finch check ran locally](https://github.com/LayoutXML/Umber-Finch-check) ⭐️ 7.0/10
+### [Linux man-pages project no longer maintained due to funding shortage](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) ⭐️ 7.0/10
 
-A GitHub script called Umber-Finch-check lets Claude Desktop users check whether the app's hidden device check, Umber Finch, ran on their computer. The project is a detection script rather than a technical audit, and it does not establish what data, if any, was collected or transmitted. The release has prompted discussion about telemetry, privacy-policy disclosure, and trust in AI desktop apps.
+The Linux man-pages project is no longer being maintained because of a funding shortage, according to the linked LWN mailing-list post. That leaves developers who rely on those pages without an actively maintained upstream source for the project's Linux manual pages. The supplied material does not state a funding target, a successor maintainer, or a timeline for resuming work.
 
-hackernews · prototo3 · Dec 28, 20:36 · [Discussion](https://news.ycombinator.com/item?id=51093851)
+hackernews · LawnGnome · Dec 28, 20:16 · [Discussion](https://news.ycombinator.com/item?id=51093501)
 
-**「Background」** Umber Finch was reported to be a hidden telemetry component bundled in Claude Desktop that could generate a 136-field report covering hardware identifiers, TPM and Secure Boot status, proxy and port data, and a tally of keyboard and mouse input. According to that report, Anthropic disabled the component; Addy Osmani said it was a test to catch account farms and resellers, while Anthropic had not clarified what data was actually collected or how it was handled.
+**「Background」** According to a commenter, Michael Kerrisk maintained the Linux man-pages project from 2004 to 2021 before handing it over, and a successor has now also stepped back. That history makes the current funding-driven stop part of a longer maintainer handoff rather than the project's first loss of its lead.
 
-**「Impact」** Claude Desktop users can run the script to check their own systems for signs that the check executed, but the tool cannot confirm what data was collected or transmitted and is not a substitute for a code audit.
+**「Impact」** According to LWN, maintainer Alejandro Colomar said he cannot sustain the work economically and will stop work on the Linux man-pages project "temporarily and indefinitely" \(tool-3-3\). The project documents current Linux kernel and glibc interfaces and how they have changed over time \(tool-3-1, tool-3-2\), so a prolonged pause means those pages can fall behind new kernel and glibc changes and the historical record stops at the pause. Developers who use man pages to check behavior or compatibility should therefore expect stale information and may need to consult kernel or glibc sources and other documentation.
 
-**「Community Discussion」** Commenters disagreed over whether the check differs meaningfully from routine call-home telemetry, with one asserting it may be illegal because it was not mentioned in the privacy policy and others arguing that apps commonly collect such data. Some also argued that users would be better served by documented manual inspection steps than by a downloadable script.
+**「Community Discussion」** Commenters frame the loss around AI's effect on documentation work: one argues technical writers have been hit hardest by AI and layoffs, while another reports that a Claude-assisted documentation project produced useful material mixed with over-explanation, poor organization, and descriptions of apparent bugs, requiring more human guidance than many of the features. Another says LLMs make it easier to replicate man pages' clear style, while a commenter who works with models 12 hours a day calls the maintenance loss a catastrophe.
 
 <details><summary>References</summary>
 <ul>
-<li><a href="https://tech.yahoo.com/ai/claude/articles/anthropic-disables-hidden-claude-desktop-150500060.html">Anthropic disables hidden Claude Desktop device-inspection ...</a></li>
+<li><a href="https://www.kernel.org/doc/man-pages/">The Linux man-pages project - The Linux Kernel Archives</a></li>
+<li><a href="https://www.kernel.org/doc/man-pages/maintaining.html">Maintaining Linux man-pages - The Linux Kernel Archives</a></li>
+<li><a href="https://lwn.net/Articles/1116771/">A pause for man-pages maintenance - lwn.net</a></li>
 
 </ul>
 </details>
 
-**Tags**: `#privacy`, `#AI desktop apps`, `#security research`, `#telemetry`, `#open source tooling`
+**Tags**: `#Linux`, `#open source`, `#documentation`, `#funding`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [DeepSeek Engineer’s Personal Essay Draws Hacker News Discussion](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) ⭐️ 7.0/10
+### [China warns of Windows trojan targeting AI dev environments](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml) ⭐️ 7.0/10
 
-A linked essay attributed to a DeepSeek engineer offers a personal perspective from inside the AI lab, rather than announcing a model, version, or policy change. On Hacker News, the piece prompted discussion of the case for open models, expectations for LLM capability, and the accuracy of an English translation.
+China's National Computer Virus Emergency Response Center and other agencies said they found a Windows trojan targeting AI development environments in China. According to the report, the malware disguises itself as a Windows system service, persists in the background, and uses delayed sleep and anti-debugging to evade detection while running seven mining programs for more than 30 cryptocurrencies and stealing saved credentials from Claude Code, Cursor IDE, Telegram, Discord, and 18 browsers. The report warns of possible sensitive-information leaks and financial losses. The publicly summarized findings do not include indicators of compromise, affected versions, or the underlying technical analysis.
 
-hackernews · airhangerf15 · Dec 28, 19:51 · [Discussion](https://news.ycombinator.com/item?id=51093131)
+telegram · zaihuapd · Dec 28, 06:00
 
-**「Background」** The piece is a newly published year-end essay in which DeepSeek engineer Liu Shengyu reflects on the China-US AI race, the future of humanity, and a summer that already feels like a lost golden age, according to a summary of the post.
+**「Background」** Windows services can run automatically in the background without an interactive login, so malware impersonating a service can persist across reboots. Developers often remain signed in to AI coding assistants, messaging apps, and browsers, making saved session credentials a concentrated target for credential-stealing trojans.
 
-**「Community Discussion」** One commenter argued that open models capable of local, simple tasks are needed so ordinary workers can rely less on large data centers, while another questioned whether current LLMs are approaching human-level intelligence or recursive self-improvement. A translation-focused commenter disputed an English rendering, saying the Chinese text frames the “golden age of humanity” as an illusion rather than a belief.
+**「Impact」** For Windows developers using the named tools, credentials saved in Claude Code, Cursor IDE, Telegram, Discord, or browsers could be exposed, and local CPU or GPU capacity could be diverted to cryptomining. Because the summary lists no hashes or indicators of compromise, users cannot rely on it alone to confirm or rule out infection.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">Inside the Mind of a DeepSeek Engineer - by Fred Gao</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#DeepSeek`, `#open-source AI`, `#AI industry`, `#translation`, `#Hacker News`
+**Tags**: `#cybersecurity`, `#AI development tools`, `#malware`, `#credential theft`, `#cryptojacking`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [Unitree open-sources Dex5-S pen-spinning and vision teleoperation skills](https://x.com/UnitreeRobotics/status/2137506962111955271) ⭐️ 7.0/10
+### [China's First AI Law Draft Submitted for Initial NPC Review](https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html) ⭐️ 7.0/10
 
-On December 28, Unitree announced that it has fully open-sourced two Dex5-S dexterous-hand skills—pen spinning and vision teleoperation—with code hosted in two GitHub repositories. In the vision-teleoperation demo, a camera captures a hand skeleton and maps it in real time to the 22-DoF hand, with the company reporting 2–3 ms feedback latency; the software also supports calibration, pausing, recording, and camera switching. Unitree describes the skills as easy to use and effective, but these are vendor claims from a demonstration.
+China's first Artificial Intelligence Law draft, containing 6 chapters and 81 articles, was submitted on December 28 to the NPC Standing Committee for its first review. The draft covers AI development, governance and international cooperation while leaving institutional room for applications across industries. It calls for a coordination mechanism, a life-cycle safety-risk prevention system, and a tiered, classified governance regime with a dynamically adaptive regulatory system. It also sets out legal liability for failing to perform safety obligations that cause safety risks or serious consequences; the text is a draft and has not been enacted.
 
-telegram · zaihuapd · Dec 28, 13:37
+telegram · zaihuapd · Dec 28, 08:18
 
-**「Context」** The Dex5-S is Unitree's human-hand-sized dexterous hand with 22 active degrees of freedom, backdrivable joints, and impact torque protection. The vision-teleoperation repository notes that it omits Unitree's closed-source hardware bridge \(dex5\_lonicera\) and per-unit calibration files, so controlling a physical Dex5-S hand involves components outside the open-source repository.
+**「Background」** In China's legislative process, initial review by the NPC Standing Committee is only the first stage of consideration, and the draft would require further deliberation before adoption.
 
-**「Practical effect」** The release gives robotics developers reusable code for skeleton-based mapping to a 22-DoF hand and for a dynamic manipulation skill, which can serve as a starting point for teleoperation and dexterous-hand experiments.
+**「Impact」** If enacted, organizations applying AI in China would need to determine how their systems fit the draft's tiered classification and lifecycle safety requirements. The draft preserves space for sector-specific rules, but failing safety obligations could trigger liability where it creates safety risks or serious consequences.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://www.robotlar.org/en/unitree-dex5-s-dexterous-hand">Unitree Dex5-S Guide: 22-DoF Dexterous Hand and Launch Video</a></li>
-<li><a href="https://github.com/unitreerobotics/unitree_dex5s_vision_teleop">GitHub - unitreerobotics/unitree_dex5s_vision_teleop ...</a></li>
-<li><a href="https://www.unitree.com/mobile/Dex5-S/">Dex5-S Dexterous Hand 22 DoF per hand. Effortless dexterity ...</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#开源机器人`, `#灵巧手`, `#视觉遥操作`, `#机器人学习`
-
----
-
-<a id="item-tech-news-10"></a>
-### [Google engineers prototype Rust rewrite of Chrome's top UI](https://www.windowslatest.com/2026/12/29/google-engineers-are-rebuilding-chromes-tabs-address-bar-and-toolbar-in-rust-for-windows-11-and-mac-as-google-weighs-rust-against-a-web-based-ui/) ⭐️ 7.0/10
-
-Google engineers have posted two separate Rust prototypes in Chromium code review that rebuild Chrome's tab strip, address bar and toolbar; one was submitted on December 18. Neither prototype has landed, and the toolbar version is disabled by default. The prototypes cover Windows, macOS, Linux and ChromeOS, while Google is also exploring an HTML, CSS and TypeScript top-level interface; early tests reportedly showed the new-tab view appearing about 13–14 ms later, and the work does not involve Blink or V8.
-
-telegram · zaihuapd · Dec 29, 01:11
-
-**「Background」** Chromium already documents how new Rust code can be added to the project and who to contact for review, so Rust use in the browser is not new \(tool-2-3\). What is new is applying Rust to the top-level browser interface rather than engine components, alongside a separate Web-technology alternative.
-
-**「Impact」** Because neither prototype has merged and the toolbar version is off by default, Chrome users will not see this interface through normal builds yet. The reported 13–14 ms delay in displaying a new tab is a concrete regression that would need to be resolved before a Rust-based top interface could replace the existing one.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/rust.md">Chromium Docs - Rust in Chromium</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#Rust`, `#Chromium`, `#浏览器界面`, `#Google`, `#软件架构`
-
----
-
-<a id="item-tech-news-11"></a>
-### [OpenAI says Codex Cloud can build and preview iOS apps on iPhone without Xcode](https://x.com/OpenAIDevs/status/2137619257206976604) ⭐️ 7.0/10
-
-OpenAI Developers said on December 28 that users can now build and preview iPhone apps through Codex Cloud without setting up Xcode, from either desktop or mobile. In the posted workflow, a user describes the iOS app they want, watches a live preview appear next to the conversation, and then requests changes iteratively. In the demo, the prompt "add a backflip to the iOS game" led the model to edit Tricks.swift and add a Flip button that can be tapped mid-air. This is an OpenAI Developers announcement with a short demo, not an independently tested release, and the item does not detail build, signing, or export behavior.
-
-telegram · zaihuapd · Dec 29, 02:35
-
-**「Background」** Codex Cloud is OpenAI's cloud-hosted coding agent, which previously ran tasks against repositories rather than offering a device-oriented iOS preview. Building iPhone apps has normally required Xcode, Apple's IDE that runs only on macOS. Coverage of the announcement describes the new capability as describing an app in plain English and previewing a working version beside the chat without an Xcode setup.
-
-**「Impact for developers」** OpenAI's Help Center says the iPhone and iPad app preview works in the browser for users with Codex Cloud access on ChatGPT Plus, Pro, or Business, so the feature is gated by plan tier rather than available to all ChatGPT accounts. Because the announcement only shows an in-conversation preview, developers who need to test on physical devices or ship through App Store review should check what remains outside Codex Cloud before relying on it; one write-up already frames part of the workflow as still requiring a Mac.
-
-<details><summary>References</summary>
-<ul>
-<li><a href="https://www.macobserver.com/news/openai-codex-lets-you-build-iphone-apps-without-setting-up-xcode/">OpenAI Codex Lets You Build iPhone Apps Without Setting Up Xcode</a></li>
-<li><a href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/">Codex Cloud lets you preview iPhone apps without a Mac</a></li>
-<li><a href="https://teapawt.org/OpenAIDevs/status/2137619257206976604">OpenAI Developers (@OpenAIDevs): &quot;You can now build ...&quot; | teapawt</a></li>
-<li><a href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/">Codex Cloud lets you preview iPhone apps without a Mac</a></li>
-<li><a href="https://help.openai.com/en/articles/20001545-using-codex-cloud">Using Codex Cloud - OpenAI Help Center</a></li>
-<li><a href="https://asumetech.com/2026/12/29/codex-cloud-iphone-ipad-app-previews-no-xcode/">Codex Cloud Adds iPhone App Previews Without Xcode</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#AI coding agents`, `#Codex Cloud`, `#iOS development`, `#mobile development`, `#OpenAI`
+**Tags**: `#AI regulation`, `#China`, `#AI governance`, `#policy`, `#legislation`
 
 ---
 
 ## Technology Blog
 
 <a id="item-tech-blog-1"></a>
-### [MAGI-2 on vLLM-Omni: Serving a 482B MoE Diffusion Model](https://vllm.ai/blog/2026-12-29-magi2-day0) ⭐️ 8.0/10
+### [MAGI-2 Day-0 Support in vLLM-Omni](https://vllm.ai/blog/2026-12-29-magi2-day0) ⭐️ 8.0/10
 
 rss · vLLM Blog · Dec 29, 00:00
 
-**「Background」** MAGI-2, Sand.ai’s 482B-parameter diffusion transformer, jointly generates video and stereo audio across a 40-layer denoising sequence; serving it day-0 on vLLM-Omni meant handling 4,096 routed experts per layer while fitting attention and weights into GPU memory.
+**「Background」** Sand.ai’s MAGI-2 is a 482B-parameter diffusion transformer that denoises video and stereo audio jointly, with 36 MoE layers and long video sequences. vLLM-Omni’s day-0 report details how it shards, quantizes and offloads the model.
 
-**「Solution」** The vLLM-Omni team shards MAGI-2’s multi-head latent MoE by routing head: with eight-way Ulysses, each worker owns two of 16 heads and their 512 experts, exchanging activations before expert selection and after reduction so each direction carries one 512-element vector per head per token. FlashInfer groups tokens by expert and batches projections. On eight B300s, moving routed experts from FlashInfer BF16 to NVFP4 cut peak memory from 173.42 to 89.41 GiB; single-run generation time barely changed \(113.36 to 111.58 s\), while RGB error rose from 1.44 to 7.23. Sol-Attn reached a 3.55× operator speedup on RTX PRO 6000, though video benchmarks stayed dense. Faster attention can also starve prefetch: on H100, 6.25% of weight copies for a four-second clip were still in flight with Sol-Attn, producing 180 ms cumulative wait per GPU even as server time fell from 62.16 to 39.81 s. On B200, raising resident layers cut per-step transfer but added startup copies.
+**「Solution」** Its multi-head latent MoE has 16 routing heads, each choosing top-8 experts from a 256-expert bank, activating 128 experts per token; vLLM-Omni assigns whole heads to workers and exchanges activations before and after selection, keeping each all-to-all to a 512-element vector per head and token. FlashInfer groups token rows for batched expert GEMMs, and on B300 switching routed experts from BF16 to NVFP4 cut peak memory from 173.42 to 89.41 GiB while generation time moved only from 113.36 to 111.58 seconds—a 1.78-second gap the authors call single-run, not repeatable; RGB error rose from 1.44 to 7.23, with audio unscored. Sol-Attn summarizes some video blocks while keeping audio, text and reference blocks dense; operator tests hit 3.55× over dense FlashAttention-2 at 93,795 tokens on RTX PRO 6000, though B300 end-to-end stayed dense. Offloading showed faster attention leaves less time to prefetch layers, leaving 6.25% of prefetches in flight at the wait in a four-second H100 test even as server time fell from 62.16 to 39.81 seconds; B300 tuning lowered latency 8.0% on eight GPUs and 19.8% on four, though layout and weight placement differed with GPU count.
 
-**「Takeaway」** The broader lesson is that serving a 482B MoE diffusion model is a co-design problem: expert sharding, reduced precision, faster attention, and layer residency each move memory, latency, and quality costs elsewhere. The team’s single-run and confounded measurements also leave several promising gains awaiting repeatable validation.
+**「Takeaway」** Quantized routed experts and selective video attention can make a 482B joint audio-video model tractable, but the report’s key speed claims remain provisional: timings were single-run, some comparisons confounded, and several accelerations change outputs.
 
-**Tags**: `#MoE diffusion models`, `#inference optimization`, `#quantization`, `#expert parallelism`, `#GPU offloading`
+**Tags**: `#MoE diffusion models`, `#inference optimization`, `#GPU memory`, `#quantization`, `#offloading`
 
 ---
 
 <a id="item-tech-blog-2"></a>
-### [vime v0.4.0: Faster, More Reliable Distributed RL Training](https://vllm.ai/blog/2026-12-29-vime-v0-4-0) ⭐️ 7.0/10
+### [vime v0.4.0: Faster, Reliable RL Training Across Hardware](https://vllm.ai/blog/2026-12-29-vime-v0-4-0) ⭐️ 7.0/10
 
 rss · vLLM Blog · Dec 29, 00:00
 
-**「Background」** Scaling RL training requires rollout engines to track a changing policy while generation and training overlap, making request scheduling, weight synchronization, and train-rollout mismatches likely bottlenecks.
+**「Background」** RL training with vLLM ties an evolving policy to rollout engines, so as models and clusters grow, weight synchronization, rollout scheduling, and train–rollout mismatches become bottlenecks. In fully asynchronous mode, a single worker can limit request scheduling, while default synchronization aborts in-flight requests and clears the KV cache.
 
-**「Solution」** vime v0.4.0 addresses these issues with distributed asynchronous rollout: workers on Ray nodes schedule, score, and filter requests, while a global scheduler assembles training batches, and PipelineRL pauses decoding during weight sync while retaining request state and KV cache. A GRPO test on 2×16 NPUs with Qwen3.5-35B-A3B and a 16K-token cap cut rollout time per step from 451.65 s to 383.24 s \(−15.15%\) and raised throughput from 5,576 to 6,648 tokens/s \(+19.22%\). For weight updates, vime uses vLLM’s native Weight Transfer framework and, in disaggregated deployments, compares Megatron shards bit-for-bit, sending only changed values and indices. On Qwen3-30B-A3B, with packing disabled for both methods, sparse NCCL reduced average payload from 56.87 GiB to 0.38 GiB and sync time from 31.63 s to 12.58 s across the three updates after initial sync; transfers remain unpacked. vime also trains DSpark and EAGLE3 draft models online; DSpark cut mean rollout time from 93.1 s to 46.0 s \(2.02×\) and full step time from 178.3 s to 147.0 s \(1.21×\). Weight Checker and Trace Replay aid consistency, and native Ascend NPU support plus ROCm fixes broaden hardware coverage.
+**「Solution」** vime v0.4.0 introduces distributed fully asynchronous rollout: Ray workers schedule, score, and filter requests on demand while a global scheduler assembles batches, and PipelineRL pauses decoding during weight updates while preserving request state and KV cache. On 2×16 NPUs running GRPO with Qwen3.5-35B-A3B, the authors report rollout time per step fell from 451.65 s to 383.24 s \(−15.15%\) and effective response throughput rose from 5,576 to 6,648 tokens/s \(+19.22%\) versus a single worker. For updates, vime uses vLLM’s native Weight Transfer framework and sparse delta synchronization, comparing Megatron weight shards against a snapshot and sending only changed values and indices. On Qwen3-30B-A3B, this reduced payload by 99.33% \(56.87 to 0.38 GiB, including indices\) and synchronization time by 60.2% \(31.63 to 12.58 s\) across the three updates after the initial sync, though transfers remain unpacked and packing was disabled for both methods. Online draft training for DSpark and EAGLE3 produced a 2.02× rollout speedup and 1.21× full-step speedup with DSpark in a 30-round Qwen3-30B-A3B benchmark on 8 GPUs. The release also adds Weight Checker and Trace Replay for consistency debugging, recovery features, native Ascend NPU support, and ROCm fixes.
 
-**「Takeaway」** The broader lesson is that scaling RL training depends on coordinating the train-rollout loop as a distributed system, not only on model compute. In the authors’ tests, overlapping rollout, sparse delta updates, and online draft adaptation delivered meaningful end-to-end gains while new diagnostics improved reliability.
+**「Takeaway」** The release argues that scaling RL training requires improving the whole loop—rollout, weight transfer, consistency diagnostics, and hardware portability—rather than optimizing generation alone.
 
-**Tags**: `#distributed RL training`, `#weight synchronization`, `#speculative decoding`, `#vLLM`, `#fault tolerance`
+**Tags**: `#reinforcement learning`, `#vLLM`, `#speculative decoding`, `#distributed training`, `#weight synchronization`
 
 ---
 
 ## Financial News
 
 <a id="item-finance-news-1"></a>
-### [2026 Markets: Record S&amp;P 500 Rally, Fed Hikes and an Oil Shock](https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html) ⭐️ 7.0/10
+### [CNBC's six-chart review of 2026 markets](https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html) ⭐️ 7.0/10
 
-Wall Street's 2026 was defined by the S&amp;P 500's rally of more than 20% from its March low to a record close of 7,818.93 on Oct. 6, which then gave way to a November correction, while the Federal Reserve raised rates twice to a range of 4.00%-4.25%, its first hikes since 2023.
+CNBC's year-end review of 2026 markets said the S&amp;P 500 rallied more than 20% from its March low to a record closing high of 7,818.93 on Oct. 6 before giving way to a correction in November and recovering into year-end.
 
 rss · CNBC Finance · Dec 28, 17:31
 
-**「Background」** The Iran war, which began in late February when the U.S. and Israel launched an air war against Iran, largely blocked shipping through the Strait of Hormuz, the world's most critical oil chokepoint. Kevin Warsh, who became Fed chair in 2026, oversaw the central bank's reversal to tighter policy as inflation stayed above its 2% target.
+**「Background」** The review attributed the swings to tariff uncertainty, the Iran war, rising interest rates and shifting enthusiasm for artificial intelligence; a correction typically means a drop of at least 10% from a recent high.
 
-**「Impact」** U.S. gasoline prices jumped to $3.98 a gallon by late March from $2.98 in late February and eased only to $3.35 by Christmas Eve — still 50 cents higher than a year earlier, according to AAA — raising costs for motorists.
+**「Impact」** U.S. gasoline prices rose to $3.98 a gallon by late March from $2.98 in late February after the Iran war disrupted the Strait of Hormuz, and were $3.35 on Christmas Eve, 50 cents higher than a year earlier, according to AAA.
 
-<details><summary>References</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis">2026 Strait of Hormuz crisis - Wikipedia</a></li>
-<li><a href="https://en.wikipedia.org/wiki/Kevin_Warsh">Kevin Warsh - Wikipedia</a></li>
-
-</ul>
-</details>
-
-**Tags**: `#US stocks`, `#Federal Reserve`, `#Oil`, `#Artificial intelligence`, `#Bitcoin`
+**Tags**: `#S&P 500`, `#AI and chip stocks`, `#Federal Reserve`, `#oil and gasoline prices`, `#bitcoin`
 
 ---
 {% endraw %}
