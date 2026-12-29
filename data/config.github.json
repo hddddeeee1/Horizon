@@ -172,8 +172,8 @@
     "default_group": "other",
     "default_group_limit": null
   },
-  "webhook": {
-    "enabled": true,
+  "email": {"enabled": true, "smtp_server": "smtp.163.com", "smtp_port": 465, "smtp_username": null, "imap_enabled": false, "imap_server": "imap.163.com", "imap_port": 993, "email_address": "13405344337@163.com", "password_env": "EMAIL_PASSWORD", "sender_name": "Horizon Daily", "subscribe_keyword": "SUBSCRIBE", "unsubscribe_keyword": "UNSUBSCRIBE"}, "webhook": {
+    "enabled": false,
     "url_env": "HORIZON_WEBHOOK_URL",
     "delivery": "summary_and_items",
     "overview_position": "last",
